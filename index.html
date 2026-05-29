@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390px, initial-scale=1.0">
+<title>PassCBT — Design System & Screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand-green:#00C896; --brand-green-d:#009E75; --brand-lime:#AAFF45;
+  --brand-navy:#0A0F1E; --brand-navy-2:#111827; --brand-navy-3:#1C2333; --brand-navy-4:#232D42;
+  --card-bg:#161D2F; --surface:#1C2333; --border:rgba(255,255,255,0.07);
+  --text-1:#FFFFFF; --text-2:rgba(255,255,255,0.70); --text-3:rgba(255,255,255,0.40);
+  --danger:#FF5252; --warn:#FFB800; --info:#4DABF7; --correct:#00C896; --wrong:#FF5252;
+  --radius-sm:10px; --radius-md:16px; --radius-lg:22px; --radius-xl:32px;
+  --font-display:'Syne',sans-serif; --font-body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:#05080F;font-family:var(--font-body);color:var(--text-1);padding:40px 20px 80px;}
+.design-header{text-align:center;margin-bottom:60px;}
+.design-header h1{font-family:var(--font-display);font-size:42px;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,#00C896,#AAFF45);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.design-header p{color:var(--text-2);font-size:15px;margin-top:8px;font-weight:300;}
+.design-header .badge{display:inline-block;background:var(--brand-navy-3);border:1px solid var(--border);border-radius:99px;padding:4px 14px;font-size:12px;color:var(--brand-lime);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;}
+.section-label{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--brand-green);margin-bottom:24px;margin-top:60px;border-left:3px solid var(--brand-green);padding-left:12px;}
+.screens-grid{display:flex;flex-wrap:wrap;gap:32px;justify-content:flex-start;}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.phone-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);}
+.phone-number{font-family:var(--font-display);font-size:10px;color:var(--brand-green);font-weight:700;}
+.phone{width:390px;height:844px;background:var(--brand-navy);border-radius:48px;border:2px solid rgba(255,255,255,0.10);overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(0,0,0,0.5),0 40px 80px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.08);flex-shrink:0;}
+.status-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 28px 0;height:44px;}
+.status-time{font-size:15px;font-weight:600;font-family:var(--font-display);}
+.screen-body{padding:0 24px;height:calc(844px - 44px - 82px);overflow:hidden;}
+.screen-body.no-nav{height:calc(844px - 44px);}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:82px;background:var(--card-bg);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding:0 8px 16px;}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 16px;border-radius:var(--radius-sm);cursor:pointer;}
+.nav-item.active .nav-icon,.nav-item.active .nav-text{color:var(--brand-green);}
+.nav-icon{font-size:22px;color:var(--text-3);}
+.nav-text{font-size:10px;font-weight:600;color:var(--text-3);letter-spacing:0.5px;}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;background:linear-gradient(135deg,var(--brand-green),var(--brand-green-d));border-radius:var(--radius-md);font-family:var(--font-display);font-weight:700;font-size:16px;color:#fff;border:none;cursor:pointer;letter-spacing:0.3px;}
+.btn-secondary{display:flex;align-items:center;justify-content:center;width:100%;height:56px;background:var(--surface);border-radius:var(--radius-md);font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--text-1);border:1px solid var(--border);cursor:pointer;}
+.btn-outline{display:flex;align-items:center;justify-content:center;width:100%;height:48px;background:transparent;border-radius:var(--radius-md);font-weight:600;font-size:14px;color:var(--brand-green);border:1.5px solid var(--brand-green);cursor:pointer;}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:600;background:var(--surface);border:1px solid var(--border);color:var(--text-2);}
+.chip.active{background:rgba(0,200,150,0.15);border-color:var(--brand-green);color:var(--brand-green);}
+.card{background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border);padding:20px;}
+.pill-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;}
+.pill-badge.green{background:rgba(0,200,150,0.15);color:var(--brand-green);}
+.pill-badge.warn{background:rgba(255,184,0,0.15);color:var(--warn);}
+.pill-badge.info{background:rgba(77,171,247,0.15);color:var(--info);}
+.pill-badge.red{background:rgba(255,82,82,0.15);color:var(--danger);}
+.input-field{width:100%;height:52px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-md);padding:0 16px;font-family:var(--font-body);font-size:15px;color:var(--text-1);outline:none;}
+.input-label{font-size:12px;font-weight:600;color:var(--text-3);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;}
+.progress-bar-bg{height:8px;background:var(--surface);border-radius:99px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--brand-green),var(--brand-lime));border-radius:99px;}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand-green),#0066FF);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:15px;color:#fff;flex-shrink:0;}
+.divider{height:1px;background:var(--border);margin:16px 0;}
+.back-btn{width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0;}
+.search-bar{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:0 16px;height:50px;margin-bottom:16px;}
+.search-icon{font-size:18px;color:var(--text-3);}
+/* splash */
+.splash-bg{position:absolute;inset:0;background:linear-gradient(160deg,#0A0F1E 0%,#0D1A14 60%,#001A12 100%);}
+.splash-glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,150,0.25) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-60%);}
+.splash-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+.logo-mark{width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,var(--brand-green) 0%,#006B4F 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:800;color:#fff;box-shadow:0 20px 60px rgba(0,200,150,0.4);}
+.logo-name{font-family:var(--font-display);font-size:36px;font-weight:800;letter-spacing:-1px;color:#fff;}
+.logo-name span{color:var(--brand-green);}
+.logo-tagline{font-size:13px;color:var(--text-2);letter-spacing:2px;text-transform:uppercase;font-weight:400;}
+.splash-loader{margin-top:60px;display:flex;gap:8px;}
+.loader-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-green);opacity:0.3;}
+.loader-dot:nth-child(2){opacity:0.6;} .loader-dot:nth-child(3){opacity:1;}
+/* onboarding */
+.onboard-art{height:280px;display:flex;align-items:center;justify-content:center;position:relative;}
+.onboard-illustration{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(0,200,150,0.25),rgba(0,200,150,0.05));border:1px solid rgba(0,200,150,0.2);display:flex;align-items:center;justify-content:center;font-size:80px;}
+.onboard-dots{display:flex;gap:8px;justify-content:center;margin-bottom:32px;}
+.od{width:8px;height:8px;border-radius:99px;background:var(--surface);}
+.od.active{width:24px;background:var(--brand-green);}
+/* home */
+.home-header{display:flex;justify-content:space-between;align-items:flex-start;padding-top:20px;padding-bottom:16px;}
+.greeting-text{font-size:14px;color:var(--text-2);}
+.greeting-name{font-family:var(--font-display);font-size:22px;font-weight:800;margin-top:2px;}
+.notif-btn{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;}
+.notif-dot{width:10px;height:10px;border-radius:50%;background:var(--danger);border:2px solid var(--brand-navy);position:absolute;top:0;right:0;}
+.streak-banner{background:linear-gradient(135deg,rgba(0,200,150,0.15),rgba(170,255,69,0.08));border:1px solid rgba(0,200,150,0.25);border-radius:var(--radius-lg);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.streak-info{display:flex;align-items:center;gap:10px;}
+.streak-count{font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--brand-lime);}
+.streak-label{font-size:11px;color:var(--text-2);font-weight:500;}
+.streak-days{display:flex;gap:6px;}
+.streak-day{width:28px;height:28px;border-radius:50%;background:var(--surface);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--text-3);}
+.streak-day.done{background:var(--brand-green);border-color:var(--brand-green);color:#fff;}
+.streak-day.today{border-color:var(--brand-lime);color:var(--brand-lime);}
+.subject-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;margin:0 -24px;padding:0 24px 8px;}
+.subject-card{flex-shrink:0;width:130px;height:150px;border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden;}
+.sc-math{background:linear-gradient(145deg,#1A2744,#0D1B35);border:1px solid rgba(77,171,247,0.25);}
+.sc-eng{background:linear-gradient(145deg,#1F1A30,#140F24);border:1px solid rgba(147,112,219,0.25);}
+.sc-bio{background:linear-gradient(145deg,#142218,#0A170D);border:1px solid rgba(0,200,150,0.25);}
+.sc-phys{background:linear-gradient(145deg,#2A1A10,#1A0D08);border:1px solid rgba(255,140,0,0.25);}
+.sc-chem{background:linear-gradient(145deg,#1A0F20,#110A16);border:1px solid rgba(255,82,82,0.25);}
+.sc-eco{background:linear-gradient(145deg,#0F1F20,#081516);border:1px solid rgba(0,200,200,0.25);}
+.sc-icon{font-size:28px;} .sc-name{font-family:var(--font-display);font-size:13px;font-weight:700;line-height:1.3;} .sc-progress-mini{font-size:10px;color:var(--text-3);font-weight:500;}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+.qa-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;display:flex;flex-direction:column;gap:10px;}
+.qa-icon{font-size:24px;} .qa-title{font-family:var(--font-display);font-size:14px;font-weight:700;} .qa-sub{font-size:11px;color:var(--text-3);}
+/* subject list */
+.subject-list-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.sli-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.sli-info{flex:1;} .sli-name{font-family:var(--font-display);font-size:15px;font-weight:700;} .sli-topics{font-size:12px;color:var(--text-3);margin-top:2px;} .sli-arrow{font-size:18px;color:var(--text-3);}
+/* syllabus */
+.syllabus-topic{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:10px;cursor:pointer;}
+.topic-num{width:28px;height:28px;border-radius:8px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text-3);flex-shrink:0;}
+.topic-num.done{background:rgba(0,200,150,0.15);color:var(--brand-green);}
+.topic-title{flex:1;font-size:14px;font-weight:500;} .topic-status{font-size:16px;}
+/* notes reader */
+.notes-hero{height:180px;border-radius:var(--radius-xl);background:linear-gradient(145deg,#0A2018,#0D2D1C);border:1px solid rgba(0,200,150,0.2);display:flex;align-items:flex-end;padding:20px;margin-bottom:20px;position:relative;overflow:hidden;}
+.notes-hero-bg{position:absolute;inset:0;opacity:0.06;font-size:120px;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.notes-hero-title{font-family:var(--font-display);font-size:20px;font-weight:800;line-height:1.2;position:relative;z-index:1;}
+.notes-body-text{font-size:15px;line-height:1.75;color:var(--text-2);font-weight:300;}
+.notes-body-text strong{color:var(--text-1);font-weight:600;} .notes-body-text em{color:var(--brand-green);font-style:normal;font-weight:600;}
+.definition-box{background:rgba(0,200,150,0.08);border-left:3px solid var(--brand-green);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 16px;margin:16px 0;}
+.definition-box .def-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--brand-green);text-transform:uppercase;margin-bottom:6px;}
+.definition-box p{font-size:14px;color:var(--text-2);line-height:1.6;}
+.notes-nav-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:12px 0;}
+.quiz-prompt-card{background:linear-gradient(135deg,rgba(0,200,150,0.12),rgba(170,255,69,0.05));border:1px solid rgba(0,200,150,0.3);border-radius:var(--radius-xl);padding:24px 20px;text-align:center;margin-top:20px;}
+.quiz-prompt-icon{font-size:36px;margin-bottom:12px;} .quiz-prompt-title{font-family:var(--font-display);font-size:17px;font-weight:700;} .quiz-prompt-sub{font-size:13px;color:var(--text-2);margin:6px 0 18px;}
+/* test mode */
+.test-mode-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-xl);padding:22px 20px;margin-bottom:14px;display:flex;align-items:center;gap:16px;cursor:pointer;}
+.test-mode-card.selected{border-color:var(--brand-green);background:rgba(0,200,150,0.06);}
+.tmc-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.tmc-info{flex:1;} .tmc-title{font-family:var(--font-display);font-size:16px;font-weight:700;} .tmc-sub{font-size:12px;color:var(--text-3);margin-top:3px;}
+.tmc-sel{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;}
+.tmc-sel.checked{border-color:var(--brand-green);background:var(--brand-green);color:#fff;}
+/* customiser */
+.range-slider{width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--brand-green) 60%,var(--surface) 60%);margin:12px 0;}
+.num-stepper{display:flex;align-items:center;gap:16px;}
+.stepper-btn{width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:var(--text-1);}
+.stepper-val{font-family:var(--font-display);font-size:24px;font-weight:700;min-width:50px;text-align:center;}
+/* question */
+.q-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0 12px;}
+.q-meta{font-size:12px;color:var(--text-3);font-weight:500;}
+.q-timer{display:flex;align-items:center;gap:6px;background:rgba(255,82,82,0.12);border:1px solid rgba(255,82,82,0.3);border-radius:99px;padding:5px 12px;font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--danger);}
+.q-progress{display:flex;gap:3px;margin-bottom:20px;}
+.q-prog-seg{flex:1;height:4px;border-radius:99px;background:var(--surface);}
+.q-prog-seg.done{background:var(--brand-green);} .q-prog-seg.current{background:var(--brand-lime);}
+.question-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-xl);padding:22px 20px;margin-bottom:20px;}
+.q-subject-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--brand-green);margin-bottom:10px;}
+.q-text{font-size:16px;font-weight:500;line-height:1.6;color:var(--text-1);} .q-year{font-size:11px;color:var(--text-3);margin-top:10px;}
+.option-btn{display:flex;align-items:center;gap:14px;width:100%;padding:16px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:var(--radius-md);margin-bottom:10px;cursor:pointer;text-align:left;}
+.option-btn.selected{border-color:var(--brand-green);background:rgba(0,200,150,0.08);}
+.option-btn.correct{border-color:var(--correct);background:rgba(0,200,150,0.12);}
+.option-btn.wrong{border-color:var(--wrong);background:rgba(255,82,82,0.08);}
+.opt-letter{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:13px;font-weight:700;flex-shrink:0;color:var(--text-2);}
+.option-btn.selected .opt-letter{background:var(--brand-green);border-color:var(--brand-green);color:#fff;}
+.option-btn.correct .opt-letter{background:var(--correct);border-color:var(--correct);color:#fff;}
+.option-btn.wrong .opt-letter{background:var(--wrong);border-color:var(--wrong);color:#fff;}
+.opt-text{font-size:14px;font-weight:500;color:var(--text-1);flex:1;}
+.explanation-box{background:rgba(0,200,150,0.07);border:1px solid rgba(0,200,150,0.2);border-radius:var(--radius-lg);padding:16px;margin-top:12px;}
+.exp-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--brand-green);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.exp-text{font-size:13px;color:var(--text-2);line-height:1.65;}
+/* results */
+.result-ring{width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--brand-green) 72%,var(--surface) 72%);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 0 40px rgba(0,200,150,0.3);}
+.result-ring-inner{width:110px;height:110px;border-radius:50%;background:var(--brand-navy);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.result-score{font-family:var(--font-display);font-size:34px;font-weight:800;color:var(--brand-green);line-height:1;}
+.result-label{font-size:11px;color:var(--text-3);margin-top:2px;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;}
+.rs-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 10px;text-align:center;}
+.rs-val{font-family:var(--font-display);font-size:22px;font-weight:800;}
+.rs-key{font-size:11px;color:var(--text-3);margin-top:3px;}
+.rs-val.green{color:var(--brand-green);} .rs-val.red{color:var(--danger);} .rs-val.warn{color:var(--warn);}
+/* leaderboard */
+.lb-podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:20px 0;}
+.lb-podium-item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.lb-avatar-wrap{position:relative;}
+.lb-crown{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:18px;}
+.lb-podium-base{width:90px;border-radius:var(--radius-sm) var(--radius-sm) 0 0;background:var(--card-bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--text-3);}
+.lb-podium-base.first{height:90px;background:rgba(0,200,150,0.12);border-color:var(--brand-green);color:var(--brand-green);}
+.lb-podium-base.second{height:66px;} .lb-podium-base.third{height:52px;}
+.lb-name{font-size:11px;font-weight:600;color:var(--text-2);} .lb-score{font-size:10px;color:var(--text-3);}
+.lb-list-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:8px;}
+.lb-rank{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--text-3);width:20px;text-align:center;}
+.lb-pts{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--brand-lime);margin-left:auto;}
+/* analytics */
+.analytics-bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.bar-fill{width:100%;border-radius:6px 6px 0 0;min-height:8px;}
+.bar-lbl{font-size:10px;color:var(--text-3);}
+.topic-perf-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.tpr-name{flex:1;font-size:13px;font-weight:500;} .tpr-bar{flex:2;} .tpr-pct{font-family:var(--font-display);font-size:13px;font-weight:700;width:40px;text-align:right;}
+/* profile */
+.profile-cover{height:130px;background:linear-gradient(135deg,#0D2018,#001A0F);border-radius:var(--radius-xl) var(--radius-xl) 0 0;position:relative;overflow:hidden;margin:0 -24px;}
+.profile-cover-pattern{position:absolute;inset:0;opacity:0.15;background-image:repeating-linear-gradient(45deg,var(--brand-green) 0px,var(--brand-green) 1px,transparent 1px,transparent 20px);}
+.profile-avatar-wrap{position:relative;margin:-36px 0 0 24px;width:72px;}
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--brand-green),#006B4F);border:3px solid var(--brand-navy);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:26px;font-weight:800;color:#fff;}
+.profile-badge-icon{position:absolute;bottom:0;right:0;font-size:18px;}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;}
+.stat-box{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 10px;text-align:center;}
+.stat-val{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--brand-green);} .stat-lbl{font-size:11px;color:var(--text-3);margin-top:3px;}
+.setting-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.setting-icon{width:38px;height:38px;border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.setting-text{flex:1;font-size:14px;font-weight:500;} .setting-right{font-size:14px;color:var(--text-3);}
+/* notif */
+.notif-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);}
+.notif-dot-unread{width:8px;height:8px;border-radius:50%;background:var(--brand-green);flex-shrink:0;margin-top:6px;}
+.notif-icon-wrap{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.notif-title{font-size:14px;font-weight:600;} .notif-body{font-size:12px;color:var(--text-3);margin-top:3px;line-height:1.4;} .notif-time{font-size:11px;color:var(--text-3);margin-top:4px;}
+/* download */
+.dl-subject-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);}
+.dl-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.dl-info{flex:1;} .dl-name{font-size:14px;font-weight:600;} .dl-size{font-size:11px;color:var(--text-3);margin-top:2px;}
+.dl-btn{padding:8px 16px;border-radius:99px;background:rgba(0,200,150,0.15);border:1px solid rgba(0,200,150,0.3);font-size:12px;font-weight:700;color:var(--brand-green);cursor:pointer;}
+.dl-done{padding:8px 16px;border-radius:99px;background:var(--surface);font-size:12px;font-weight:700;color:var(--text-3);}
+.dl-progress-row{display:flex;align-items:center;gap:10px;margin-top:6px;}
+.dl-pct{font-size:11px;color:var(--brand-green);font-weight:700;}
+/* flashcard */
+.flashcard{width:100%;height:220px;border-radius:var(--radius-xl);background:linear-gradient(145deg,#0A2018,#0D2D1C);border:1px solid rgba(0,200,150,0.25);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;margin-bottom:20px;position:relative;overflow:hidden;}
+.fc-bg{position:absolute;inset:0;opacity:0.04;font-size:140px;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.fc-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--brand-green);margin-bottom:14px;}
+.fc-text{font-family:var(--font-display);font-size:18px;font-weight:700;text-align:center;line-height:1.4;position:relative;z-index:1;}
+.fc-hint{font-size:12px;color:var(--text-3);margin-top:14px;}
+.fc-actions{display:flex;gap:12px;}
+.fc-btn{flex:1;height:52px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:700;cursor:pointer;border:none;}
+.fc-btn.wrong{background:rgba(255,82,82,0.15);border:1px solid rgba(255,82,82,0.3);color:var(--danger);}
+.fc-btn.correct{background:rgba(0,200,150,0.15);border:1px solid rgba(0,200,150,0.3);color:var(--brand-green);}
+/* achievements */
+.achievement-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.ach-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.ach-info{flex:1;} .ach-title{font-family:var(--font-display);font-size:14px;font-weight:700;} .ach-sub{font-size:12px;color:var(--text-3);margin-top:2px;}
+.ach-locked{opacity:0.4;}
+/* premium */
+.premium-banner{background:linear-gradient(135deg,#0F1E10,#1A300F);border:1px solid rgba(170,255,69,0.25);border-radius:var(--radius-xl);padding:28px 20px;text-align:center;}
+.premium-icon{font-size:42px;margin-bottom:12px;}
+.premium-title{font-family:var(--font-display);font-size:22px;font-weight:800;margin-bottom:6px;}
+.premium-sub{font-size:14px;color:var(--text-2);line-height:1.6;margin-bottom:22px;}
+.feature-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text-2);}
+.feature-row .ck{color:var(--brand-green);font-size:16px;}
+.flex-row{display:flex;align-items:center;} .flex-between{display:flex;align-items:center;justify-content:space-between;}
+.flex-gap-8{gap:8px;} .flex-gap-12{gap:12px;}
+.spacer-8{height:8px;} .spacer-12{height:12px;} .spacer-16{height:16px;} .spacer-20{height:20px;}
+</style>
+</head>
+<body>
+<div class="design-header">
+  <div class="badge">Design System v1.0</div>
+  <h1>PassCBT</h1>
+  <p>The Finest Edtech Mobile App in Nigeria &nbsp;·&nbsp; 25 Screens &nbsp;·&nbsp; HTML → Figma Ready</p>
+</div>
+
+<div class="section-label">01 — Onboarding Flow</div>
+<div class="screens-grid">
+
+<!-- 01 SPLASH -->
+<div class="phone-wrap">
+<div class="phone-number">01</div>
+<div class="phone">
+  <div class="splash-bg"></div><div class="splash-glow"></div>
+  <div class="splash-content">
+    <div class="logo-mark">P</div>
+    <div><div class="logo-name"><span>Pass</span>CBT</div><div class="logo-tagline" style="text-align:center;">Nigeria's Finest Edtech</div></div>
+    <div class="splash-loader"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>
+  </div>
+</div><div class="phone-label">Splash Screen</div></div>
+
+<!-- 02 ONBOARD 1 -->
+<div class="phone-wrap"><div class="phone-number">02</div>
+<div class="phone"><div style="background:var(--brand-navy);height:100%;display:flex;flex-direction:column;">
+  <div class="onboard-art"><div class="onboard-illustration">🎯</div><div style="position:absolute;top:20px;right:20px;font-size:13px;color:var(--text-3);font-weight:600;">Skip</div></div>
+  <div style="padding:0 28px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+    <div class="onboard-dots"><div class="od active"></div><div class="od"></div><div class="od"></div></div>
+    <div style="font-family:var(--font-display);font-size:30px;font-weight:800;line-height:1.2;margin-bottom:14px;">Ace Your<br>Exams<span style="color:var(--brand-green);">.</span></div>
+    <div style="font-size:15px;color:var(--text-2);line-height:1.65;font-weight:300;">Learn at your own pace with AI-powered notes, past questions and smart practice tests built for JAMB, WAEC, NECO & GCE.</div>
+  </div>
+  <div style="padding:24px 28px 40px;"><div class="btn-primary">Let's Go →</div></div>
+</div></div><div class="phone-label">Onboarding — 1</div></div>
+
+<!-- 03 ONBOARD 2 -->
+<div class="phone-wrap"><div class="phone-number">03</div>
+<div class="phone"><div style="background:var(--brand-navy);height:100%;display:flex;flex-direction:column;">
+  <div class="onboard-art"><div class="onboard-illustration">🔥</div></div>
+  <div style="padding:0 28px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+    <div class="onboard-dots"><div class="od"></div><div class="od active"></div><div class="od"></div></div>
+    <div style="font-family:var(--font-display);font-size:30px;font-weight:800;line-height:1.2;margin-bottom:14px;">Build a<br>Daily Streak<span style="color:var(--brand-lime);">.</span></div>
+    <div style="font-size:15px;color:var(--text-2);line-height:1.65;font-weight:300;">Small effort every day beats cramming. Keep your streak alive, earn XP and unlock badges as you improve week by week.</div>
+  </div>
+  <div style="padding:24px 28px 40px;"><div class="btn-primary">Continue →</div></div>
+</div></div><div class="phone-label">Onboarding — 2</div></div>
+
+<!-- 04 ONBOARD 3 -->
+<div class="phone-wrap"><div class="phone-number">04</div>
+<div class="phone"><div style="background:var(--brand-navy);height:100%;display:flex;flex-direction:column;">
+  <div class="onboard-art"><div class="onboard-illustration">🏆</div></div>
+  <div style="padding:0 28px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+    <div class="onboard-dots"><div class="od"></div><div class="od"></div><div class="od active"></div></div>
+    <div style="font-family:var(--font-display);font-size:30px;font-weight:800;line-height:1.2;margin-bottom:14px;">Compete &<br>Win Big<span style="color:var(--warn);">.</span></div>
+    <div style="font-size:15px;color:var(--text-2);line-height:1.65;font-weight:300;">Join nationwide leaderboards, challenge friends and prove you are the best student in Nigeria — one question at a time.</div>
+  </div>
+  <div style="padding:24px 28px 40px;display:flex;flex-direction:column;gap:12px;">
+    <div class="btn-primary">Get Started Free</div><div class="btn-secondary">Sign In</div>
+  </div>
+</div></div><div class="phone-label">Onboarding — 3</div></div>
+
+<!-- 05 REGISTER -->
+<div class="phone-wrap"><div class="phone-number">05</div>
+<div class="phone"><div style="background:var(--brand-navy);height:100%;display:flex;flex-direction:column;padding:0 24px;">
+  <div class="status-bar" style="padding-left:0;padding-right:0;"><span class="status-time">9:41</span></div>
+  <div style="padding-top:16px;">
+    <div style="font-family:var(--font-display);font-size:28px;font-weight:800;margin-bottom:6px;">Create Account</div>
+    <div style="font-size:14px;color:var(--text-3);">Start your journey to exam success</div>
+  </div>
+  <div style="padding-top:28px;flex:1;display:flex;flex-direction:column;gap:16px;">
+    <div><div class="input-label">Full Name</div><div class="input-field" style="display:flex;align-items:center;"><span style="color:var(--text-3);">Adaeze Okonkwo</span></div></div>
+    <div><div class="input-label">Email Address</div><div class="input-field" style="display:flex;align-items:center;"><span style="color:var(--text-3);">ada@example.com</span></div></div>
+    <div><div class="input-label">Password</div><div class="input-field" style="display:flex;align-items:center;justify-content:space-between;"><span style="color:var(--text-3);">••••••••</span><span style="font-size:18px;color:var(--text-3);">👁</span></div></div>
+    <div><div class="input-label">Exam Target</div><div class="input-field" style="display:flex;align-items:center;justify-content:space-between;"><span style="color:var(--text-2);">JAMB 2025</span><span style="font-size:16px;color:var(--text-3);">▾</span></div></div>
+    <div class="btn-primary" style="margin-top:8px;">Create My Account</div>
+    <div style="text-align:center;font-size:13px;color:var(--text-3);">Already have an account? <span style="color:var(--brand-green);font-weight:600;">Sign In</span></div>
+  </div>
+</div></div><div class="phone-label">Register</div></div>
+
+<!-- 06 SUBJECT SELECT -->
+<div class="phone-wrap"><div class="phone-number">06</div>
+<div class="phone"><div style="background:var(--brand-navy);height:100%;display:flex;flex-direction:column;padding:0 24px;">
+  <div class="status-bar" style="padding-left:0;padding-right:0;"><span class="status-time">9:41</span></div>
+  <div style="padding-top:16px;">
+    <div style="font-size:11px;color:var(--brand-green);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Step 2 of 2</div>
+    <div style="font-family:var(--font-display);font-size:26px;font-weight:800;margin-bottom:6px;">Pick Your Subjects</div>
+    <div style="font-size:14px;color:var(--text-3);">Choose at least 4 subjects for your exam</div>
+  </div>
+  <div style="padding-top:20px;flex:1;overflow:hidden;">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <div class="chip active">📐 Mathematics</div><div class="chip active">📖 English</div><div class="chip active">🧪 Chemistry</div><div class="chip active">⚡ Physics</div>
+      <div class="chip">🌿 Biology</div><div class="chip">📊 Economics</div><div class="chip">🏛 Government</div><div class="chip">🌍 Geography</div>
+      <div class="chip">📚 Literature</div><div class="chip">💰 Commerce</div><div class="chip">🔢 Further Maths</div><div class="chip">🌱 Agric Science</div>
+      <div class="chip">✝️ CRS</div><div class="chip">🕌 Islamic Studies</div><div class="chip">🎨 Visual Arts</div>
+    </div>
+  </div>
+  <div style="padding:20px 0 40px;"><div class="btn-primary">Continue with 4 Subjects →</div></div>
+</div></div><div class="phone-label">Select Subjects</div></div>
+</div>
+
+<div class="section-label">02 — Home & Navigation</div>
+<div class="screens-grid">
+
+<!-- 07 HOME DASHBOARD -->
+<div class="phone-wrap"><div class="phone-number">07</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span><div style="display:flex;gap:6px;align-items:center;font-size:14px;">🔋📶</div></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div class="home-header">
+      <div><div class="greeting-text">Good Morning 👋</div><div class="greeting-name">Adaeze</div></div>
+      <div class="notif-btn">🔔<div class="notif-dot"></div></div>
+    </div>
+    <div class="streak-banner">
+      <div class="streak-info"><div style="font-size:20px;">🔥</div><div><div class="streak-count">7</div><div class="streak-label">Day Streak</div></div></div>
+      <div class="streak-days"><div class="streak-day done">M</div><div class="streak-day done">T</div><div class="streak-day done">W</div><div class="streak-day done">T</div><div class="streak-day done">F</div><div class="streak-day done">S</div><div class="streak-day today">S</div></div>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <div class="flex-between" style="margin-bottom:10px;"><div style="font-family:var(--font-display);font-size:14px;font-weight:700;">Today's Goal</div><div class="pill-badge green">40 / 50 XP</div></div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:80%;"></div></div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:8px;">10 more XP to hit your daily target 💪</div>
+    </div>
+    <div class="flex-between" style="margin-bottom:12px;"><div style="font-family:var(--font-display);font-size:16px;font-weight:700;">Continue Learning</div><div style="font-size:12px;color:var(--brand-green);font-weight:600;">See All</div></div>
+    <div class="subject-scroll">
+      <div class="subject-card sc-math"><div class="sc-icon">📐</div><div><div class="sc-name">Mathematics</div><div class="sc-progress-mini">72% complete</div></div></div>
+      <div class="subject-card sc-eng"><div class="sc-icon">📖</div><div><div class="sc-name">English Language</div><div class="sc-progress-mini">58% complete</div></div></div>
+      <div class="subject-card sc-chem"><div class="sc-icon">🧪</div><div><div class="sc-name">Chemistry</div><div class="sc-progress-mini">41% complete</div></div></div>
+      <div class="subject-card sc-phys"><div class="sc-icon">⚡</div><div><div class="sc-name">Physics</div><div class="sc-progress-mini">29% complete</div></div></div>
+    </div>
+    <div class="flex-between" style="margin-top:24px;margin-bottom:12px;"><div style="font-family:var(--font-display);font-size:16px;font-weight:700;">Quick Actions</div></div>
+    <div class="quick-actions">
+      <div class="qa-card"><div class="qa-icon">⚡</div><div><div class="qa-title">Speed Test</div><div class="qa-sub">10 questions · 5 min</div></div></div>
+      <div class="qa-card"><div class="qa-icon">📋</div><div><div class="qa-title">Mock Exam</div><div class="qa-sub">Full JAMB paper</div></div></div>
+      <div class="qa-card"><div class="qa-icon">🃏</div><div><div class="qa-title">Flashcards</div><div class="qa-sub">Quick recall</div></div></div>
+      <div class="qa-card"><div class="qa-icon">📊</div><div><div class="qa-title">My Stats</div><div class="qa-sub">See progress</div></div></div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item active"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Home Dashboard</div></div>
+
+<!-- 08 SUBJECTS LIST -->
+<div class="phone-wrap"><div class="phone-number">08</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body">
+    <div style="padding-top:16px;padding-bottom:16px;"><div style="font-family:var(--font-display);font-size:24px;font-weight:800;">Learn</div><div style="font-size:13px;color:var(--text-3);margin-top:4px;">Select a subject to study</div></div>
+    <div class="search-bar"><div class="search-icon">🔍</div><div style="flex:1;font-size:15px;color:var(--text-3);">Search subjects…</div></div>
+    <div>
+      <div class="subject-list-item"><div class="sli-icon" style="background:rgba(77,171,247,0.12);">📐</div><div class="sli-info"><div class="sli-name">General Mathematics</div><div class="sli-topics">24 topics · 1,200 past questions</div><div style="margin-top:6px;" class="progress-bar-bg"><div class="progress-bar-fill" style="width:72%;height:4px;"></div></div></div><div class="sli-arrow">›</div></div>
+      <div class="subject-list-item"><div class="sli-icon" style="background:rgba(147,112,219,0.12);">📖</div><div class="sli-info"><div class="sli-name">English Language</div><div class="sli-topics">18 topics · 980 past questions</div><div style="margin-top:6px;" class="progress-bar-bg"><div class="progress-bar-fill" style="width:58%;height:4px;"></div></div></div><div class="sli-arrow">›</div></div>
+      <div class="subject-list-item"><div class="sli-icon" style="background:rgba(0,200,150,0.12);">🧪</div><div class="sli-info"><div class="sli-name">Chemistry</div><div class="sli-topics">20 topics · 1,050 past questions</div><div style="margin-top:6px;" class="progress-bar-bg"><div class="progress-bar-fill" style="width:41%;height:4px;"></div></div></div><div class="sli-arrow">›</div></div>
+      <div class="subject-list-item"><div class="sli-icon" style="background:rgba(255,140,0,0.12);">⚡</div><div class="sli-info"><div class="sli-name">Physics</div><div class="sli-topics">22 topics · 1,100 past questions</div><div style="margin-top:6px;" class="progress-bar-bg"><div class="progress-bar-fill" style="width:29%;height:4px;"></div></div></div><div class="sli-arrow">›</div></div>
+      <div class="subject-list-item" style="opacity:0.5;"><div class="sli-icon" style="background:rgba(255,82,82,0.08);">🌿</div><div class="sli-info"><div class="sli-name">Biology</div><div class="sli-topics">Not downloaded yet</div></div><div style="font-size:18px;">⬇️</div></div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item active"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Subjects List</div></div>
+</div>
+
+<div class="section-label">03 — Learning Flow</div>
+<div class="screens-grid">
+
+<!-- 09 SYLLABUS -->
+<div class="phone-wrap"><div class="phone-number">09</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body">
+    <div class="flex-row flex-gap-12" style="padding:14px 0 12px;"><div class="back-btn">‹</div><div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">Mathematics</div><div style="font-size:12px;color:var(--text-3);">24 topics · 72% complete</div></div></div>
+    <div style="margin-bottom:16px;" class="progress-bar-bg"><div class="progress-bar-fill" style="width:72%;"></div></div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;"><div class="chip active">All</div><div class="chip">Not Done</div><div class="chip">Weak</div></div>
+    <div class="syllabus-topic"><div class="topic-num done">✓</div><div class="topic-title">Number Bases & Modular Arithmetic</div><div class="topic-status">✅</div></div>
+    <div class="syllabus-topic"><div class="topic-num done">✓</div><div class="topic-title">Fractions, Indices & Surds</div><div class="topic-status">✅</div></div>
+    <div class="syllabus-topic" style="border-color:var(--brand-green);"><div class="topic-num" style="background:rgba(0,200,150,0.15);color:var(--brand-green);">3</div><div class="topic-title" style="font-weight:700;">Algebraic Expressions</div><div class="pill-badge green" style="font-size:9px;">Reading</div></div>
+    <div class="syllabus-topic"><div class="topic-num">4</div><div class="topic-title">Simple & Simultaneous Equations</div><div class="topic-status" style="color:var(--warn);">⚠️</div></div>
+    <div class="syllabus-topic"><div class="topic-num">5</div><div class="topic-title">Linear Inequalities</div><div class="topic-status" style="color:var(--text-3);">›</div></div>
+    <div class="syllabus-topic"><div class="topic-num">6</div><div class="topic-title">Quadratic Equations</div><div class="topic-status" style="color:var(--text-3);">›</div></div>
+    <div class="syllabus-topic"><div class="topic-num">7</div><div class="topic-title">Variation (Direct & Inverse)</div><div class="topic-status" style="color:var(--text-3);">›</div></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item active"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Syllabus / Topics</div></div>
+
+<!-- 10 NOTES READER -->
+<div class="phone-wrap"><div class="phone-number">10</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div class="notes-nav-bar"><div class="back-btn">‹</div><div style="font-size:12px;color:var(--text-3);font-weight:600;">Topic 3 of 24</div><div style="font-size:22px;cursor:pointer;">🔖</div></div>
+    <div class="notes-hero">
+      <div class="notes-hero-bg">∑</div>
+      <div><div style="font-size:10px;color:var(--brand-green);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Mathematics</div><div class="notes-hero-title">Algebraic<br>Expressions</div></div>
+    </div>
+    <div class="notes-body-text">An <strong>algebraic expression</strong> is a mathematical phrase that uses <em>variables</em>, numbers, and arithmetic operations — but does NOT have an equals sign.</div>
+    <div class="definition-box"><div class="def-label">Key Definition</div><p>A <strong>variable</strong> is a letter (like x or y) that stands for an unknown value. In <strong>3x + 5</strong>, the variable is <em>x</em>.</p></div>
+    <div class="notes-body-text" style="margin-top:12px;">Algebraic expressions have <strong>terms</strong>. Each term is separated by a + or − sign. For example: <em>4x² + 3x − 7</em> has <strong>three terms</strong>.</div>
+    <div class="quiz-prompt-card">
+      <div class="quiz-prompt-icon">⚡</div><div class="quiz-prompt-title">Quick Check!</div>
+      <div class="quiz-prompt-sub">Test your understanding with 3 quick questions on this topic</div>
+      <div class="btn-primary" style="height:44px;font-size:14px;">Start Mini Quiz</div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item active"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Notes Reader</div></div>
+
+<!-- 11 FLASHCARDS -->
+<div class="phone-wrap"><div class="phone-number">11</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body">
+    <div class="flex-between" style="padding:14px 0;"><div class="back-btn">‹</div><div style="font-family:var(--font-display);font-size:16px;font-weight:700;">Flashcards</div><div style="font-size:13px;color:var(--text-3);">8 / 20</div></div>
+    <div class="progress-bar-bg" style="margin-bottom:20px;"><div class="progress-bar-fill" style="width:40%;"></div></div>
+    <div class="flashcard"><div class="fc-bg">⚗️</div><div class="fc-label">Chemistry · Flashcard</div><div class="fc-text">What is the atomic number of Carbon?</div><div class="fc-hint">Tap to reveal answer</div></div>
+    <div style="background:rgba(0,200,150,0.08);border:1px solid rgba(0,200,150,0.2);border-radius:var(--radius-lg);padding:16px;margin-bottom:20px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--brand-green);margin-bottom:8px;">Answer</div>
+      <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--brand-lime);">6</div>
+      <div style="font-size:13px;color:var(--text-2);margin-top:6px;line-height:1.5;">Carbon has 6 protons, 6 neutrons (most common isotope), and 6 electrons. Period 2, Group 14.</div>
+    </div>
+    <div class="fc-actions"><div class="fc-btn wrong">✗ Didn't Know</div><div class="fc-btn correct">✓ Got It!</div></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item active"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Flashcards</div></div>
+</div>
+
+<div class="section-label">04 — Test & Exam Flow</div>
+<div class="screens-grid">
+
+<!-- 12 TEST HOME -->
+<div class="phone-wrap"><div class="phone-number">12</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body">
+    <div style="padding:16px 0 20px;"><div style="font-family:var(--font-display);font-size:24px;font-weight:800;">Test Centre</div><div style="font-size:13px;color:var(--text-3);margin-top:4px;">Choose how you want to practice</div></div>
+    <div style="display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px;">
+      <div class="chip active">🎯 JAMB</div><div class="chip">📝 WAEC</div><div class="chip">📋 NECO</div><div class="chip">📄 GCE</div>
+    </div>
+    <div class="test-mode-card selected"><div class="tmc-icon" style="background:rgba(0,200,150,0.12);">🎯</div><div class="tmc-info"><div class="tmc-title">Mock Exam</div><div class="tmc-sub">Full exam · Real conditions · 180 mins</div></div><div class="tmc-sel checked">✓</div></div>
+    <div class="test-mode-card"><div class="tmc-icon" style="background:rgba(255,184,0,0.10);">⚡</div><div class="tmc-info"><div class="tmc-title">Speed Test</div><div class="tmc-sub">10 questions · Race against time</div></div><div class="tmc-sel"></div></div>
+    <div class="test-mode-card"><div class="tmc-icon" style="background:rgba(77,171,247,0.10);">🧠</div><div class="tmc-info"><div class="tmc-title">Topic Quiz</div><div class="tmc-sub">Focus on specific topics only</div></div><div class="tmc-sel"></div></div>
+    <div class="test-mode-card"><div class="tmc-icon" style="background:rgba(147,112,219,0.10);">😓</div><div class="tmc-info"><div class="tmc-title">Weak Areas</div><div class="tmc-sub">AI picks your lowest-scoring topics</div></div><div class="tmc-sel"></div></div>
+    <div class="btn-primary" style="margin-top:8px;">Configure Test →</div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item active"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Test Home</div></div>
+
+<!-- 13 EXAM CUSTOMISER -->
+<div class="phone-wrap"><div class="phone-number">13</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div class="flex-row flex-gap-12" style="padding:14px 0 20px;"><div class="back-btn">‹</div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">Customise Test</div></div>
+    <div class="card" style="margin-bottom:16px;"><div style="font-size:13px;font-weight:600;color:var(--text-3);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;">Questions</div><div class="num-stepper"><div class="stepper-btn">−</div><div class="stepper-val">40</div><div class="stepper-btn">+</div></div><div style="font-size:11px;color:var(--text-3);margin-top:8px;">Recommended: 60 for JAMB, 50 for WAEC</div></div>
+    <div class="card" style="margin-bottom:16px;"><div style="font-size:13px;font-weight:600;color:var(--text-3);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;">Time Limit</div><div class="num-stepper"><div class="stepper-btn">−</div><div class="stepper-val">60<span style="font-size:14px;color:var(--text-3);">m</span></div><div class="stepper-btn">+</div></div></div>
+    <div class="card" style="margin-bottom:16px;"><div style="font-size:13px;font-weight:600;color:var(--text-3);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;">Subjects</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="chip active">📐 Maths</div><div class="chip active">📖 English</div><div class="chip active">🧪 Chemistry</div><div class="chip">⚡ Physics</div></div></div>
+    <div class="card" style="margin-bottom:16px;"><div class="flex-between" style="margin-bottom:8px;"><div style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;">Year Range</div><div style="font-size:13px;color:var(--brand-green);font-weight:700;">2015 – 2024</div></div><div class="range-slider"></div></div>
+    <div class="btn-primary">Start Test Now 🚀</div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item active"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Exam Customiser</div></div>
+
+<!-- 14 QUESTION SCREEN -->
+<div class="phone-wrap"><div class="phone-number">14</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div class="q-header"><div class="q-meta">Question 12 of 40</div><div class="q-timer">⏱ 48:22</div></div>
+    <div class="q-progress">
+      <div class="q-prog-seg done"></div><div class="q-prog-seg done"></div><div class="q-prog-seg done"></div><div class="q-prog-seg done"></div><div class="q-prog-seg done"></div><div class="q-prog-seg done"></div><div class="q-prog-seg done"></div><div class="q-prog-seg done"></div><div class="q-prog-seg done"></div><div class="q-prog-seg done"></div><div class="q-prog-seg done"></div><div class="q-prog-seg current"></div><div class="q-prog-seg"></div><div class="q-prog-seg"></div><div class="q-prog-seg"></div><div class="q-prog-seg"></div>
+    </div>
+    <div class="question-card"><div class="q-subject-tag">📐 Mathematics</div><div class="q-text">If 3x − 5 = 2(x + 4), find the value of x.</div><div class="q-year">JAMB 2019 · Q12</div></div>
+    <div class="option-btn selected"><div class="opt-letter">A</div><div class="opt-text">x = 13</div></div>
+    <div class="option-btn"><div class="opt-letter">B</div><div class="opt-text">x = 7</div></div>
+    <div class="option-btn"><div class="opt-letter">C</div><div class="opt-text">x = −3</div></div>
+    <div class="option-btn"><div class="opt-letter">D</div><div class="opt-text">x = 3</div></div>
+    <div class="btn-primary" style="margin-top:12px;">Next Question →</div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item active"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Question Screen</div></div>
+
+<!-- 15 ANSWER & EXPLANATION -->
+<div class="phone-wrap"><div class="phone-number">15</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div class="q-header"><div class="q-meta">Question 12 of 40</div><div class="q-timer">⏱ 47:55</div></div>
+    <div class="question-card" style="margin-bottom:12px;"><div class="q-subject-tag">📐 Mathematics</div><div class="q-text">If 3x − 5 = 2(x + 4), find the value of x.</div></div>
+    <div class="option-btn correct"><div class="opt-letter">A</div><div class="opt-text">x = 13</div><div style="font-size:18px;">✅</div></div>
+    <div class="option-btn wrong"><div class="opt-letter">B</div><div class="opt-text">x = 7</div><div style="font-size:18px;">❌</div></div>
+    <div class="option-btn"><div class="opt-letter">C</div><div class="opt-text">x = −3</div></div>
+    <div class="option-btn"><div class="opt-letter">D</div><div class="opt-text">x = 3</div></div>
+    <div class="explanation-box"><div class="exp-label">🤖 AI Explanation</div><div class="exp-text">Expand the right side: 3x − 5 = 2x + 8.<br>Subtract 2x from both sides: x − 5 = 8.<br>Add 5 to both sides: <strong style="color:var(--brand-lime);">x = 13 ✓</strong></div></div>
+    <div class="btn-primary" style="margin-top:16px;">Next Question →</div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item active"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Answer & Explanation</div></div>
+
+<!-- 16 TEST RESULTS -->
+<div class="phone-wrap"><div class="phone-number">16</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body no-nav" style="overflow-y:auto;">
+    <div style="text-align:center;padding:24px 0 16px;"><div style="font-size:11px;color:var(--brand-green);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Test Complete!</div><div style="font-family:var(--font-display);font-size:28px;font-weight:800;margin-bottom:4px;">You Crushed It 🎉</div><div style="font-size:14px;color:var(--text-3);">JAMB Mock · Mathematics</div></div>
+    <div class="result-ring"><div class="result-ring-inner"><div class="result-score">72%</div><div class="result-label">Score</div></div></div>
+    <div class="result-stats">
+      <div class="rs-card"><div class="rs-val green">29</div><div class="rs-key">Correct</div></div>
+      <div class="rs-card"><div class="rs-val red">8</div><div class="rs-key">Wrong</div></div>
+      <div class="rs-card"><div class="rs-val warn">3</div><div class="rs-key">Skipped</div></div>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="flex-between" style="margin-bottom:6px;"><div style="font-size:13px;color:var(--text-3);">Time Taken</div><div style="font-weight:700;">48 min</div></div>
+      <div class="flex-between" style="margin-bottom:6px;"><div style="font-size:13px;color:var(--text-3);">Best Topic</div><div style="font-weight:700;color:var(--brand-green);">Algebra 90%</div></div>
+      <div class="flex-between"><div style="font-size:13px;color:var(--text-3);">Needs Work</div><div style="font-weight:700;color:var(--warn);">Geometry 45%</div></div>
+    </div>
+    <div style="display:flex;gap:12px;"><div class="btn-outline">Review Answers</div><div class="btn-primary">Retake Test</div></div>
+  </div>
+</div><div class="phone-label">Test Results</div></div>
+</div>
+
+<div class="section-label">05 — Analytics</div>
+<div class="screens-grid">
+
+<!-- 17 ANALYTICS HOME -->
+<div class="phone-wrap"><div class="phone-number">17</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div style="padding:16px 0 20px;"><div style="font-family:var(--font-display);font-size:24px;font-weight:800;">My Stats</div><div style="font-size:13px;color:var(--text-3);margin-top:4px;">Track your progress</div></div>
+    <div style="background:linear-gradient(135deg,rgba(0,200,150,0.12),rgba(170,255,69,0.05));border:1px solid rgba(0,200,150,0.2);border-radius:var(--radius-xl);padding:20px;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+        <div><div style="font-size:12px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Overall Score</div><div style="font-family:var(--font-display);font-size:44px;font-weight:800;color:var(--brand-green);line-height:1;">68<span style="font-size:22px;color:var(--text-3);">%</span></div></div>
+        <div class="pill-badge green">+4% this week</div>
+      </div>
+      <div style="display:flex;gap:20px;">
+        <div><div style="font-family:var(--font-display);font-size:18px;font-weight:700;">247</div><div style="font-size:11px;color:var(--text-3);">Tests Taken</div></div>
+        <div><div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--brand-lime);">🔥 7</div><div style="font-size:11px;color:var(--text-3);">Day Streak</div></div>
+        <div><div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--warn);">⚡ 3,450</div><div style="font-size:11px;color:var(--text-3);">XP Earned</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="flex-between" style="margin-bottom:16px;"><div style="font-family:var(--font-display);font-size:15px;font-weight:700;">This Week</div><div style="display:flex;gap:8px;"><div class="chip active" style="padding:4px 10px;font-size:11px;">Questions</div><div class="chip" style="padding:4px 10px;font-size:11px;">Score</div></div></div>
+      <div style="display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px;">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:60%;background:linear-gradient(0deg,var(--brand-green),var(--brand-lime));border-radius:6px 6px 0 0;min-height:8px;"></div><div style="font-size:10px;color:var(--text-3);">M</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:45%;background:linear-gradient(0deg,var(--brand-green),var(--brand-lime));border-radius:6px 6px 0 0;min-height:8px;"></div><div style="font-size:10px;color:var(--text-3);">T</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:80%;background:linear-gradient(0deg,var(--brand-green),var(--brand-lime));border-radius:6px 6px 0 0;min-height:8px;"></div><div style="font-size:10px;color:var(--text-3);">W</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:55%;background:linear-gradient(0deg,var(--brand-green),var(--brand-lime));border-radius:6px 6px 0 0;min-height:8px;"></div><div style="font-size:10px;color:var(--text-3);">T</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:70%;background:linear-gradient(0deg,var(--brand-green),var(--brand-lime));border-radius:6px 6px 0 0;min-height:8px;"></div><div style="font-size:10px;color:var(--text-3);">F</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:30%;background:var(--surface);border-radius:6px 6px 0 0;min-height:8px;"></div><div style="font-size:10px;color:var(--text-3);">S</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="width:100%;height:10%;background:rgba(0,200,150,0.2);border:1px dashed var(--brand-green);border-radius:6px 6px 0 0;min-height:8px;"></div><div style="font-size:10px;color:var(--brand-green);">S</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:14px;">By Subject</div>
+      <div class="topic-perf-row"><div class="tpr-name">Mathematics</div><div class="tpr-bar"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:72%;"></div></div></div><div class="tpr-pct" style="color:var(--brand-green);">72%</div></div>
+      <div class="topic-perf-row"><div class="tpr-name">English</div><div class="tpr-bar"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:80%;"></div></div></div><div class="tpr-pct" style="color:var(--brand-green);">80%</div></div>
+      <div class="topic-perf-row"><div class="tpr-name">Chemistry</div><div class="tpr-bar"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:55%;"></div></div></div><div class="tpr-pct" style="color:var(--warn);">55%</div></div>
+      <div class="topic-perf-row" style="border:none;"><div class="tpr-name">Physics</div><div class="tpr-bar"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:43%;"></div></div></div><div class="tpr-pct" style="color:var(--danger);">43%</div></div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item active"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Analytics Home</div></div>
+
+<!-- 18 TOPIC DEEP DIVE -->
+<div class="phone-wrap"><div class="phone-number">18</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div class="flex-row flex-gap-12" style="padding:14px 0 16px;"><div class="back-btn">‹</div><div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">Mathematics</div><div style="font-size:12px;color:var(--text-3);">Topic-by-topic breakdown</div></div></div>
+    <div class="topic-perf-row"><div class="tpr-name" style="font-size:12px;">Number Bases</div><div class="tpr-bar"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:90%;"></div></div></div><div class="tpr-pct" style="color:var(--brand-green);">90%</div></div>
+    <div class="topic-perf-row"><div class="tpr-name" style="font-size:12px;">Algebra</div><div class="tpr-bar"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:82%;"></div></div></div><div class="tpr-pct" style="color:var(--brand-green);">82%</div></div>
+    <div class="topic-perf-row"><div class="tpr-name" style="font-size:12px;">Fractions</div><div class="tpr-bar"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:75%;"></div></div></div><div class="tpr-pct" style="color:var(--brand-green);">75%</div></div>
+    <div class="topic-perf-row"><div class="tpr-name" style="font-size:12px;">Equations</div><div class="tpr-bar"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:60%;"></div></div></div><div class="tpr-pct" style="color:var(--warn);">60%</div></div>
+    <div class="topic-perf-row"><div class="tpr-name" style="font-size:12px;">Geometry</div><div class="tpr-bar"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:45%;"></div></div></div><div class="tpr-pct" style="color:var(--warn);">45%</div></div>
+    <div class="topic-perf-row" style="border:none;"><div class="tpr-name" style="font-size:12px;">Statistics</div><div class="tpr-bar"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:30%;"></div></div></div><div class="tpr-pct" style="color:var(--danger);">30%</div></div>
+    <div style="background:rgba(255,82,82,0.08);border:1px solid rgba(255,82,82,0.2);border-radius:var(--radius-lg);padding:16px;margin-top:16px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--danger);margin-bottom:8px;">⚠️ Weak Areas Detected</div>
+      <div style="font-size:13px;color:var(--text-2);line-height:1.5;">Statistics and Geometry need attention. Practice these to boost your overall score.</div>
+      <div class="btn-outline" style="margin-top:12px;height:40px;font-size:13px;border-color:var(--danger);color:var(--danger);">Practice Weak Topics</div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item active"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Topic Deep Dive</div></div>
+</div>
+
+<div class="section-label">06 — Gamification & Social</div>
+<div class="screens-grid">
+
+<!-- 19 LEADERBOARD -->
+<div class="phone-wrap"><div class="phone-number">19</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div style="padding:16px 0 8px;"><div style="font-family:var(--font-display);font-size:24px;font-weight:800;">Leaderboard</div><div style="font-size:13px;color:var(--text-3);margin-top:4px;">Nigeria's top students</div></div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;"><div class="chip active">🌍 National</div><div class="chip">🏫 My School</div><div class="chip">👥 Friends</div></div>
+    <div class="lb-podium">
+      <div class="lb-podium-item">
+        <div class="lb-avatar-wrap"><div class="avatar" style="background:linear-gradient(135deg,#C0C0C0,#808080);">TK</div></div>
+        <div class="lb-podium-base second">2</div><div class="lb-name">Tunde K.</div><div class="lb-score">4,200 XP</div>
+      </div>
+      <div class="lb-podium-item">
+        <div class="lb-avatar-wrap"><div class="lb-crown">👑</div><div class="avatar" style="width:52px;height:52px;font-size:18px;background:linear-gradient(135deg,var(--brand-green),#005C3C);">AO</div></div>
+        <div class="lb-podium-base first">1</div><div class="lb-name" style="color:var(--brand-green);font-weight:700;">Amina O.</div><div class="lb-score" style="color:var(--brand-green);">5,870 XP</div>
+      </div>
+      <div class="lb-podium-item">
+        <div class="lb-avatar-wrap"><div class="avatar" style="background:linear-gradient(135deg,#CD7F32,#8B4513);">CI</div></div>
+        <div class="lb-podium-base third">3</div><div class="lb-name">Chidi I.</div><div class="lb-score">3,990 XP</div>
+      </div>
+    </div>
+    <div style="margin-top:8px;">
+      <div class="lb-list-item"><div class="lb-rank">4</div><div class="avatar" style="width:36px;height:36px;font-size:12px;">FA</div><div style="flex:1;"><div style="font-size:14px;font-weight:600;">Fatima A.</div><div style="font-size:11px;color:var(--text-3);">Lagos · JAMB</div></div><div class="lb-pts">3,720</div></div>
+      <div class="lb-list-item" style="border:1.5px solid var(--brand-green);background:rgba(0,200,150,0.06);"><div class="lb-rank" style="color:var(--brand-green);">5</div><div class="avatar" style="width:36px;height:36px;font-size:12px;border:2px solid var(--brand-green);">AO</div><div style="flex:1;"><div style="font-size:14px;font-weight:600;">Adaeze O. <span style="font-size:11px;color:var(--brand-green);">You</span></div><div style="font-size:11px;color:var(--text-3);">Ibadan · JAMB</div></div><div class="lb-pts">3,450</div></div>
+      <div class="lb-list-item"><div class="lb-rank">6</div><div class="avatar" style="width:36px;height:36px;font-size:12px;background:linear-gradient(135deg,#4DABF7,#1971C2);">EM</div><div style="flex:1;"><div style="font-size:14px;font-weight:600;">Emeka M.</div><div style="font-size:11px;color:var(--text-3);">Enugu · JAMB</div></div><div class="lb-pts">3,210</div></div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item active"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Leaderboard</div></div>
+
+<!-- 20 ACHIEVEMENTS -->
+<div class="phone-wrap"><div class="phone-number">20</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div class="flex-row flex-gap-12" style="padding:14px 0 20px;"><div class="back-btn">‹</div><div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">Achievements</div><div style="font-size:12px;color:var(--text-3);">8 / 24 unlocked</div></div></div>
+    <div class="achievement-card"><div class="ach-icon" style="background:linear-gradient(135deg,rgba(255,184,0,0.2),rgba(255,140,0,0.1));">🔥</div><div class="ach-info"><div class="ach-title">Week Warrior</div><div class="ach-sub">Maintained a 7-day streak</div><div class="pill-badge green" style="margin-top:6px;">Unlocked</div></div></div>
+    <div class="achievement-card"><div class="ach-icon" style="background:linear-gradient(135deg,rgba(0,200,150,0.2),rgba(0,150,100,0.1));">🎯</div><div class="ach-info"><div class="ach-title">Sharpshooter</div><div class="ach-sub">Score 90%+ on any test</div><div class="pill-badge green" style="margin-top:6px;">Unlocked</div></div></div>
+    <div class="achievement-card ach-locked"><div class="ach-icon" style="background:var(--surface);">🏆</div><div class="ach-info"><div class="ach-title">Top 10 Nigeria</div><div class="ach-sub">Reach top 10 on national board</div><div class="progress-bar-bg" style="margin-top:8px;"><div class="progress-bar-fill" style="width:35%;"></div></div><div style="font-size:11px;color:var(--text-3);margin-top:4px;">Currently #5 · need top 10</div></div></div>
+    <div class="achievement-card ach-locked"><div class="ach-icon" style="background:var(--surface);">📚</div><div class="ach-info"><div class="ach-title">Scholar</div><div class="ach-sub">Complete all topics in any subject</div><div class="progress-bar-bg" style="margin-top:8px;"><div class="progress-bar-fill" style="width:72%;"></div></div><div style="font-size:11px;color:var(--text-3);margin-top:4px;">Maths: 17/24 topics done</div></div></div>
+    <div class="achievement-card ach-locked"><div class="ach-icon" style="background:var(--surface);">⚡</div><div class="ach-info"><div class="ach-title">Speed Demon</div><div class="ach-sub">Finish 40 questions in under 20 mins</div></div></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item active"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Achievements</div></div>
+</div>
+
+<div class="section-label">07 — Profile & Settings</div>
+<div class="screens-grid">
+
+<!-- 21 PROFILE -->
+<div class="phone-wrap"><div class="phone-number">21</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div class="profile-cover"><div class="profile-cover-pattern"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;padding:0 0 16px;">
+      <div class="profile-avatar-wrap"><div class="profile-avatar">AO</div><div class="profile-badge-icon">⭐</div></div>
+      <div class="btn-outline" style="width:auto;padding:0 16px;height:36px;font-size:13px;margin-right:4px;">Edit Profile</div>
+    </div>
+    <div style="padding-bottom:12px;">
+      <div style="font-family:var(--font-display);font-size:22px;font-weight:800;">Adaeze Okonkwo</div>
+      <div style="font-size:13px;color:var(--text-3);margin-top:3px;">Ibadan, Oyo State · JAMB 2025</div>
+      <div style="display:flex;gap:8px;margin-top:10px;"><div class="pill-badge green">🔥 7-day streak</div><div class="pill-badge warn">⭐ Level 12</div></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-val">247</div><div class="stat-lbl">Tests</div></div>
+      <div class="stat-box"><div class="stat-val">68%</div><div class="stat-lbl">Avg Score</div></div>
+      <div class="stat-box"><div class="stat-val">3,450</div><div class="stat-lbl">XP</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="setting-row"><div class="setting-icon">🎯</div><div class="setting-text">My Subjects</div><div class="setting-right">4 active ›</div></div>
+    <div class="setting-row"><div class="setting-icon">🏆</div><div class="setting-text">Achievements</div><div class="setting-right">8/24 ›</div></div>
+    <div class="setting-row"><div class="setting-icon">📥</div><div class="setting-text">Downloaded Content</div><div class="setting-right">›</div></div>
+    <div class="setting-row"><div class="setting-icon">⭐</div><div class="setting-text">Upgrade to Premium</div><div class="pill-badge warn">PRO</div></div>
+    <div class="setting-row" style="border:none;"><div class="setting-icon">⚙️</div><div class="setting-text">Settings</div><div class="setting-right">›</div></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item active"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Profile</div></div>
+
+<!-- 22 NOTIFICATIONS -->
+<div class="phone-wrap"><div class="phone-number">22</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div style="padding:16px 0 20px;"><div style="font-family:var(--font-display);font-size:24px;font-weight:800;">Notifications</div></div>
+    <div class="notif-item"><div class="notif-icon-wrap" style="background:rgba(255,184,0,0.12);">🔥</div><div style="flex:1;"><div class="notif-title">Streak at risk!</div><div class="notif-body">You haven't studied today. Keep your 7-day streak alive — just 5 mins is enough.</div><div class="notif-time">2 min ago</div></div><div class="notif-dot-unread"></div></div>
+    <div class="notif-item"><div class="notif-icon-wrap" style="background:rgba(0,200,150,0.12);">🏆</div><div style="flex:1;"><div class="notif-title">Tunde K. overtook you!</div><div class="notif-body">You've been bumped to #6. Study now and reclaim your spot on the leaderboard.</div><div class="notif-time">1 hr ago</div></div><div class="notif-dot-unread"></div></div>
+    <div class="notif-item"><div class="notif-icon-wrap" style="background:rgba(77,171,247,0.12);">📅</div><div style="flex:1;"><div class="notif-title">JAMB in 47 days</div><div class="notif-body">You've covered 68% of your syllabus. Keep going, you're doing great!</div><div class="notif-time">Today · 8:00 AM</div></div></div>
+    <div class="notif-item"><div class="notif-icon-wrap" style="background:rgba(147,112,219,0.12);">🎖️</div><div style="flex:1;"><div class="notif-title">Achievement Unlocked!</div><div class="notif-body">You earned "Sharpshooter" for scoring 94% on your Physics test.</div><div class="notif-time">Yesterday</div></div></div>
+    <div class="notif-item"><div class="notif-icon-wrap" style="background:rgba(0,200,150,0.08);">💡</div><div style="flex:1;"><div class="notif-title">Daily Tip</div><div class="notif-body">Statistics accounts for 15% of JAMB Maths. Review it today to boost your score.</div><div class="notif-time">Yesterday · 9:00 AM</div></div></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item active"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Notifications</div></div>
+
+<!-- 23 DOWNLOAD MANAGER -->
+<div class="phone-wrap"><div class="phone-number">23</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div class="flex-row flex-gap-12" style="padding:14px 0 16px;"><div class="back-btn">‹</div><div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">Content Library</div><div style="font-size:12px;color:var(--text-3);">Download subjects to study offline</div></div></div>
+    <div style="background:rgba(77,171,247,0.08);border:1px solid rgba(77,171,247,0.2);border-radius:var(--radius-lg);padding:14px;margin-bottom:20px;font-size:13px;color:var(--text-2);">📶 Download once, study anywhere — even without internet. Syncs when you're back online.</div>
+    <div class="dl-subject-row"><div class="dl-icon" style="background:rgba(77,171,247,0.12);">📐</div><div class="dl-info"><div class="dl-name">General Mathematics</div><div class="dl-size">24 topics · 1,200 questions · 8.2 MB</div></div><div class="dl-done">✓ Done</div></div>
+    <div class="dl-subject-row"><div class="dl-icon" style="background:rgba(147,112,219,0.12);">📖</div><div class="dl-info"><div class="dl-name">English Language</div><div class="dl-size">18 topics · 980 questions · 6.5 MB</div><div class="dl-progress-row"><div style="flex:1;" class="progress-bar-bg"><div class="progress-bar-fill" style="width:65%;"></div></div><div class="dl-pct">65%</div></div></div><div style="font-size:20px;cursor:pointer;">⏸</div></div>
+    <div class="dl-subject-row"><div class="dl-icon" style="background:rgba(0,200,150,0.12);">🧪</div><div class="dl-info"><div class="dl-name">Chemistry</div><div class="dl-size">20 topics · 1,050 questions · 7.4 MB</div></div><div class="dl-done">✓ Done</div></div>
+    <div class="dl-subject-row"><div class="dl-icon" style="background:rgba(255,140,0,0.12);">⚡</div><div class="dl-info"><div class="dl-name">Physics</div><div class="dl-size">22 topics · 1,100 questions · 8.8 MB</div></div><div class="dl-btn">⬇ Get</div></div>
+    <div class="dl-subject-row" style="border:none;"><div class="dl-icon" style="background:rgba(0,220,100,0.10);">🌿</div><div class="dl-info"><div class="dl-name">Biology</div><div class="dl-size">26 topics · 1,300 questions · 9.1 MB</div></div><div class="dl-btn">⬇ Get</div></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item active"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Download Manager</div></div>
+
+<!-- 24 PREMIUM PAYWALL -->
+<div class="phone-wrap"><div class="phone-number">24</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body no-nav" style="overflow-y:auto;">
+    <div style="padding:20px 0 16px;text-align:center;"><div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--brand-lime);margin-bottom:8px;">PassCBT Premium</div></div>
+    <div class="premium-banner">
+      <div class="premium-icon">⭐</div>
+      <div class="premium-title">Go Premium</div>
+      <div class="premium-sub">Unlock everything. Maximise your score. Get into your dream university.</div>
+      <div class="feature-row"><span class="ck">✓</span> Unlimited AI-generated notes</div>
+      <div class="feature-row"><span class="ck">✓</span> 15,000+ past questions (all years)</div>
+      <div class="feature-row"><span class="ck">✓</span> Unlimited mock exams</div>
+      <div class="feature-row"><span class="ck">✓</span> AI explanations for every answer</div>
+      <div class="feature-row"><span class="ck">✓</span> Full offline access to all subjects</div>
+      <div class="feature-row" style="border:none;"><span class="ck">✓</span> Zero ads, ever</div>
+    </div>
+    <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px;">
+      <div style="background:rgba(170,255,69,0.1);border:2px solid var(--brand-lime);border-radius:var(--radius-lg);padding:18px;position:relative;">
+        <div style="position:absolute;top:-10px;right:16px;background:var(--brand-lime);color:#000;font-size:10px;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:1px;">BEST VALUE</div>
+        <div class="flex-between"><div><div style="font-family:var(--font-display);font-size:15px;font-weight:700;">Yearly Plan</div><div style="font-size:12px;color:var(--text-3);">₦3,600 / year · Save 50%</div></div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--brand-lime);">₦300<span style="font-size:12px;color:var(--text-3);">/mo</span></div></div>
+      </div>
+      <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;"><div class="flex-between"><div><div style="font-family:var(--font-display);font-size:15px;font-weight:700;">Monthly Plan</div><div style="font-size:12px;color:var(--text-3);">Cancel anytime</div></div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">₦600<span style="font-size:12px;color:var(--text-3);">/mo</span></div></div></div>
+    </div>
+    <div class="btn-primary" style="margin-top:16px;background:linear-gradient(135deg,var(--brand-lime),var(--brand-green));color:#000;">Start Free 7-Day Trial</div>
+    <div style="text-align:center;font-size:12px;color:var(--text-3);margin-top:10px;">Cancel anytime · No credit card needed</div>
+  </div>
+</div><div class="phone-label">Premium Paywall</div></div>
+
+<!-- 25 SETTINGS -->
+<div class="phone-wrap"><div class="phone-number">25</div>
+<div class="phone" style="background:var(--brand-navy-2);">
+  <div class="status-bar"><span class="status-time">9:41</span></div>
+  <div class="screen-body" style="overflow-y:auto;">
+    <div class="flex-row flex-gap-12" style="padding:14px 0 20px;"><div class="back-btn">‹</div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">Settings</div></div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-3);margin-bottom:8px;margin-top:4px;">Account</div>
+    <div class="setting-row"><div class="setting-icon">👤</div><div class="setting-text">Edit Profile</div><div class="setting-right">›</div></div>
+    <div class="setting-row"><div class="setting-icon">🎯</div><div class="setting-text">Exam Target</div><div class="setting-right">JAMB 2025 ›</div></div>
+    <div class="setting-row"><div class="setting-icon">📚</div><div class="setting-text">My Subjects</div><div class="setting-right">›</div></div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-3);margin-bottom:8px;margin-top:20px;">Notifications</div>
+    <div class="setting-row"><div class="setting-icon">🔔</div><div class="setting-text">Daily Study Reminders</div><div style="width:44px;height:24px;background:var(--brand-green);border-radius:99px;position:relative;"><div style="width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;"></div></div></div>
+    <div class="setting-row"><div class="setting-icon">⏰</div><div class="setting-text">Reminder Time</div><div class="setting-right">7:00 PM ›</div></div>
+    <div class="setting-row"><div class="setting-icon">🏆</div><div class="setting-text">Leaderboard Alerts</div><div style="width:44px;height:24px;background:var(--brand-green);border-radius:99px;position:relative;"><div style="width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;"></div></div></div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-3);margin-bottom:8px;margin-top:20px;">App</div>
+    <div class="setting-row"><div class="setting-icon">📥</div><div class="setting-text">Storage Used</div><div class="setting-right">32.4 MB ›</div></div>
+    <div class="setting-row"><div class="setting-icon">🌙</div><div class="setting-text">Dark Mode</div><div style="width:44px;height:24px;background:var(--brand-green);border-radius:99px;position:relative;"><div style="width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;"></div></div></div>
+    <div class="setting-row" style="border:none;"><div class="setting-icon" style="background:rgba(255,82,82,0.1);">🚪</div><div class="setting-text" style="color:var(--danger);">Sign Out</div></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon">🏠</div><div class="nav-text">Home</div></div>
+    <div class="nav-item"><div class="nav-icon">📚</div><div class="nav-text">Learn</div></div>
+    <div class="nav-item"><div class="nav-icon">✍️</div><div class="nav-text">Test</div></div>
+    <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-text">Stats</div></div>
+    <div class="nav-item active"><div class="nav-icon">👤</div><div class="nav-text">Profile</div></div>
+  </div>
+</div><div class="phone-label">Settings</div></div>
+</div>
+
+<div class="section-label">Design Tokens Reference</div>
+<div style="display:flex;flex-wrap:wrap;gap:40px;padding:8px 0 40px;">
+  <div>
+    <div style="font-size:11px;color:var(--text-3);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;">Color Palette</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;gap:12px;"><div style="width:36px;height:36px;border-radius:10px;background:#00C896;box-shadow:0 4px 12px rgba(0,200,150,0.4);"></div><div><div style="font-size:13px;font-weight:700;">Brand Green</div><div style="font-size:11px;color:var(--text-3);">#00C896 · Primary CTA, progress, success</div></div></div>
+      <div style="display:flex;align-items:center;gap:12px;"><div style="width:36px;height:36px;border-radius:10px;background:#AAFF45;box-shadow:0 4px 12px rgba(170,255,69,0.3);"></div><div><div style="font-size:13px;font-weight:700;">Brand Lime</div><div style="font-size:11px;color:var(--text-3);">#AAFF45 · Streak, XP, accent highlights</div></div></div>
+      <div style="display:flex;align-items:center;gap:12px;"><div style="width:36px;height:36px;border-radius:10px;background:#0A0F1E;border:1px solid rgba(255,255,255,0.1);"></div><div><div style="font-size:13px;font-weight:700;">Navy Deep</div><div style="font-size:11px;color:var(--text-3);">#0A0F1E · Page backgrounds</div></div></div>
+      <div style="display:flex;align-items:center;gap:12px;"><div style="width:36px;height:36px;border-radius:10px;background:#161D2F;border:1px solid rgba(255,255,255,0.08);"></div><div><div style="font-size:13px;font-weight:700;">Card BG</div><div style="font-size:11px;color:var(--text-3);">#161D2F · Cards, panels</div></div></div>
+      <div style="display:flex;align-items:center;gap:12px;"><div style="width:36px;height:36px;border-radius:10px;background:#FF5252;"></div><div><div style="font-size:13px;font-weight:700;">Danger Red</div><div style="font-size:11px;color:var(--text-3);">#FF5252 · Wrong, alerts, streak risk</div></div></div>
+      <div style="display:flex;align-items:center;gap:12px;"><div style="width:36px;height:36px;border-radius:10px;background:#FFB800;"></div><div><div style="font-size:13px;font-weight:700;">Warning Amber</div><div style="font-size:11px;color:var(--text-3);">#FFB800 · Average, caution states</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div style="font-size:11px;color:var(--text-3);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;">Typography</div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div><div style="font-family:var(--font-display);font-size:32px;font-weight:800;letter-spacing:-0.5px;">Syne</div><div style="font-size:11px;color:var(--text-3);margin-top:2px;">Display · Headers · Numbers · Labels</div><div style="font-family:var(--font-display);font-size:13px;color:var(--text-2);margin-top:6px;">ABCDEFG 0123456789</div></div>
+      <div><div style="font-family:var(--font-body);font-size:20px;font-weight:400;">DM Sans</div><div style="font-size:11px;color:var(--text-3);margin-top:2px;">Body · Notes · UI text · Paragraphs</div><div style="font-family:var(--font-body);font-size:13px;color:var(--text-2);margin-top:6px;">The quick brown fox jumps over the lazy dog.</div></div>
+    </div>
+  </div>
+  <div>
+    <div style="font-size:11px;color:var(--text-3);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;">Screen Index (25 Screens)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 40px;font-size:13px;color:var(--text-2);line-height:2;">
+      <div>01 · Splash Screen</div><div>14 · Question Screen</div>
+      <div>02 · Onboarding 1</div><div>15 · Answer & Explanation</div>
+      <div>03 · Onboarding 2</div><div>16 · Test Results</div>
+      <div>04 · Onboarding 3</div><div>17 · Analytics Home</div>
+      <div>05 · Register</div><div>18 · Topic Deep Dive</div>
+      <div>06 · Select Subjects</div><div>19 · Leaderboard</div>
+      <div>07 · Home Dashboard</div><div>20 · Achievements</div>
+      <div>08 · Subjects List</div><div>21 · Profile</div>
+      <div>09 · Syllabus / Topics</div><div>22 · Notifications</div>
+      <div>10 · Notes Reader</div><div>23 · Download Manager</div>
+      <div>11 · Flashcards</div><div>24 · Premium Paywall</div>
+      <div>12 · Test Home</div><div>25 · Settings</div>
+      <div>13 · Exam Customiser</div><div></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
